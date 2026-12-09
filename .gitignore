@@ -20,10 +20,9 @@ local.properties
 Thumbs.db
 Desktop.ini
 
-# Screenshots und Testbilder im Projektstamm (nur lokal, nicht veroeffentlichen)
+# Screenshots im Projektstamm (nur lokal, nicht veroeffentlichen)
 /s*.png
 /t*.png
-/Gemini_Generated_Image*.jpeg
 *.psd
 
 # Persoenliche Notizen, Messergebnisse und Web-Entwuerfe im Projektstamm
