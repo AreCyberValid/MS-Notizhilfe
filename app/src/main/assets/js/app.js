@@ -9,6 +9,9 @@
 (function () {
   'use strict';
 
+  /* Anzeigbare Programmversion: muss mit versionName im Bauskript uebereinstimmen. */
+  var APP_VERSION = '1.02';
+
   /* ---------------- Zustand der Verdrahtung ---------------- */
 
   var bereich = {
@@ -2110,7 +2113,8 @@
   var SVG_PFADE = {
     schloss: ['M7 11V8a5 5 0 0 1 10 0v3', 'M5.5 11h13v9.5h-13z', 'M12 14.6v2.6'],
     stift: ['M4.5 19.5h4L20 8a2.1 2.1 0 0 0-3-3L5.5 16.5z', 'M14.5 6.5l3 3'],
-    loeschen: ['M4.5 7.5h15', 'M9.5 7.5V5h5v2.5', 'M6.5 7.5l1 13h9l1-13']
+    loeschen: ['M4.5 7.5h15', 'M9.5 7.5V5h5v2.5', 'M6.5 7.5l1 13h9l1-13'],
+    github: ['M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.09.68-.22.68-.48v-1.7c-2.7.6-3.27-1.3-3.27-1.3-.44-1.13-1.08-1.43-1.08-1.43-.88-.6.07-.59.07-.59.98.07 1.49 1 1.49 1 .87 1.49 2.29 1.06 2.85.81.09-.63.34-1.06.61-1.3-2.16-.25-4.43-1.08-4.43-4.82 0-1.07.38-1.94 1-1.94-.1-.24-.43-1.2.09-2.06 0 0 .8-.26 2.62.98a9.3 9.3 0 0 1 4.78 0c1.82-1.24 2.62-.98 2.62-.98.52.86.19 1.82.09 2.06.62.64 1 1.4 1 2.4 0 3.36-2.28 4.09-4.45 4.3.35.3.66.89.66 1.8v2.24c0 .27.18.58.69.48A9.8 9.8 0 0 0 12 2.2z']
   };
 
   function svgZeichen(name) {
@@ -3431,6 +3435,108 @@
       settingsText(karteUnterstitzung, 'Die App bleibt auch ohne Unterstützung komplett offline und kostenlos.', 'kleiner-text');
     }
 
+    /* ---------- Feedback und Fehler ueber GitHub ---------- */
+
+    /* Geraet und Android-Stand aus dem Geratetext holen, damit das
+       GitHub-Formular moeglichst viel schon ausfuellt. Ohne Treffer bleiben
+       die Felder als Platzhalter stehen; es verlaesst nichts das Geraet. */
+    function geratetekstLesen() {
+      var tekst = '';
+      try {
+        if (typeof navigator !== 'undefined' && navigator && typeof navigator.userAgent === 'string') {
+          tekst = navigator.userAgent;
+        }
+      } catch (fehler) { /* ohne Geratetext ist nichts zu machen */ }
+      return tekst;
+    }
+
+    function androidAus(tekst) {
+      var treffer = /Android\s+([0-9.]+)/i.exec(textVon(tekst));
+      return treffer ? treffer[1] : '';
+    }
+
+    function geraetAus(tekst) {
+      var grund = textVon(tekst);
+      var name = '';
+      /*ueblich: "(Linux; Android 13; SM-G991B Build/TP1A.220905.015; wv)" */
+      var treffer = /;\s*([^;)]+?)\s+Build[\/\s]/i.exec(grund);
+      if (treffer) {
+        name = treffer[1];
+      } else {
+        /* Fallback: das Stueck vor dem Schliessen, ohne die Wortmeldungen. */
+        var klammer = /\(([^)]*)\)/.exec(grund);
+        if (klammer) {
+          var teile = String(klammer[1]).split(';');
+          var i;
+          for (i = teile.length - 1; i >= 0; i--) {
+            var stueck = String(teile[i]).replace(/^\s+|\s+$/g, '');
+            if (stueck === '' || /^wv$/i.test(stueck) || /^linux$/i.test(stueck) ||
+              /^android\b/i.test(stueck)) continue;
+            name = stueck;
+            break;
+          }
+        }
+      }
+      name = String(name).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+      if (name === '' || /^wv$/i.test(name)) return '';
+      return name.length > 40 ? name.slice(0, 40) : name;
+    }
+
+    function githubIssueUrl() {
+      var grund = 'https://github.com/AreCyberValid/MS-Notizhilfe/issues/new';
+      var tekst = geratetekstLesen();
+      var titel = '[Feedback/Fehler] Kurze Beschreibung';
+      var zeilen = [
+        '**App-Version:** ' + APP_VERSION,
+        '**Ger\u00e4t:** ' + (geraetAus(tekst) === '' ? '[Handy-Modell]' : geraetAus(tekst)),
+        '**Android-Version:** ' + (androidAus(tekst) === '' ? '[Version]' : androidAus(tekst)),
+        '',
+        '**Beschreibung / Fehler / Idee:**',
+        '[Bitte hier beschreiben, was passiert ist oder was verbessert werden soll]',
+        '',
+        '**Schritte zum Nachstellen (falls Fehler):**',
+        '1.',
+        '2.'
+      ];
+      var frag = '';
+      try {
+        frag = '?title=' + encodeURIComponent(titel) + '&body=' + encodeURIComponent(zeilen.join('\n'));
+      } catch (fehler) {
+        frag = '?title=' + encodeURIComponent(titel);
+      }
+      return grund + frag;
+    }
+
+    var karteFeedback = anhang ? infoAbschnitt(anhang, 'Feedback & Fehler melden (GitHub)') : settingsKarte('Feedback & Fehler melden (GitHub)');
+    if (karteFeedback) {
+      var feedbackZeile = knoten('button', 'feedback-zeile');
+      if (feedbackZeile) {
+        try { feedbackZeile.setAttribute('type', 'button'); } catch (fehlerTyp) { /* Knopf bleibt */ }
+        var feedbackBild = svgZeichen('github');
+        if (feedbackBild) feedbackZeile.appendChild(feedbackBild);
+        var feedbackText = knoten('span', 'feedback-text');
+        if (feedbackText) {
+          var feedbackTitel = knoten('span', 'feedback-titel', 'Feedback & Fehler auf GitHub melden');
+          if (feedbackTitel) feedbackText.appendChild(feedbackTitel);
+          var feedbackUntertitel = knoten('span', 'feedback-untert',
+            'Fehler, Ideen oder Verbesserungsvorschläge direkt auf GitHub einreichen');
+          if (feedbackUntertitel) feedbackText.appendChild(feedbackUntertitel);
+          feedbackZeile.appendChild(feedbackText);
+        }
+        var feedbackPfeil = knoten('span', 'feedback-pfeil', '\u2197');
+        if (feedbackPfeil) feedbackZeile.appendChild(feedbackPfeil);
+        horchen(feedbackZeile, function () {
+          settingsInfoAnzeigen(externOeffnen(githubIssueUrl()) ?
+            'GitHub wird im externen Browser ge\u00f6ffnet. Die App bleibt offline.' :
+            'Hier kann kein Browser ge\u00f6ffnet werden. Der Link lautet: github.com/AreCyberValid/MS-Notizhilfe/issues');
+        });
+        karteFeedback.appendChild(feedbackZeile);
+      }
+      settingsText(karteFeedback,
+        'Deine Daten bleiben lokal. Der Link öffnet GitHub im externen Browser, wo du sicher Feedback und Abstürze melden kannst.',
+        'kleiner-text feedback-hinweis');
+    }
+
     /* ---------- Vorwort, Impressum, App-Info ---------- */
 
     var karteVorwort = anhang ? infoAbschnitt(anhang, 'Vorwort und Info') : settingsKarte('Vorwort und Info');
@@ -3456,7 +3562,7 @@
         'kleiner-text Unterstützung-text');
       settingsKnopf(karteVorwort, 'App-Info anzeigen', 'zweit', function () {
         var stand = textVon(e.backupTs);
-        settingsInfoAnzeigen('MS-Notizhilfe Version 1.0 - 100% lokal, kein Konto, keine Cloud. ' +
+        settingsInfoAnzeigen('MS-Notizhilfe Version ' + APP_VERSION + ' - 100% lokal, kein Konto, keine Cloud. ' +
           (stand === '' ? 'Ein JSON-Backup wurde noch nicht exportiert.' : 'Letzter Export: ' + zeitLesbar(stand)));
       });
     }

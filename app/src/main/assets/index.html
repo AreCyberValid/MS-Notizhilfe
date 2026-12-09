@@ -1533,6 +1533,43 @@ html:not([data-theme="nacht"]) .zugriff-kachel {
 .aktions-zeile .aktions-pfeil { flex: 0 0 auto; color: var(--textGedaempft); font-size: 1.15rem; }
 .aktions-zeile:active { transform: scale(0.99); }
 
+/* Glaskachel fuer GitHub-Feedback: Symbol, Titel, Untertitel, Pfeil nach aussen. */
+.feedback-zeile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.45rem 0 0.2rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  text-align: left;
+}
+.feedback-zeile svg { width: 1.3rem; height: 1.3rem; flex: 0 0 auto; color: #38BDF8; }
+.feedback-text { flex: 1 1 auto; min-width: 0; }
+.feedback-titel { display: block; font-size: 0.95rem; line-height: 1.3; }
+.feedback-untert {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--textSchwach);
+  overflow-wrap: anywhere;
+}
+.feedback-pfeil { flex: 0 0 auto; font-size: 1.15rem; color: var(--textGedaempft); }
+.feedback-zeile:active { transform: scale(0.99); }
+html:not([data-theme="nacht"]) .feedback-zeile {
+  background: var(--flaeche);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.feedback-hinweis { margin: 0.35rem 0 0.15rem; line-height: 1.45; }
+
 /* Auswahl-Chips in einer Reihe. */
 .chip-reihe {
   display: flex;

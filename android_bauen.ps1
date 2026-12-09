@@ -70,7 +70,7 @@ $roh = Join-Path $out 'roh.apk'
 & (Join-Path $bt 'aapt2.exe') link -o $roh -I $jar `
     --manifest (Join-Path $quelle 'AndroidManifest.xml') `
     --min-sdk-version 26 --target-sdk-version 34 `
-    --version-code 2 --version-name 1.01 `
+    --version-code 3 --version-name 1.02 `
     --auto-add-overlay $resZip
 if ($LASTEXITCODE -ne 0) { Write-Error 'aapt2 link fehlgeschlagen'; exit 1 }
 
