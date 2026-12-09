@@ -1,0 +1,41 @@
+# Signaturschluessel: niemals veroeffentlichen
+signatur/
+*.keystore
+*.jks
+
+# Build-Zwischenprodukte
+bau/
+*.apk
+*.apk.idsig
+*.aab
+
+# Android-Studio / Gradle-Reste
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+
+# Systemeigene Dateileichen
+Thumbs.db
+Desktop.ini
+
+# Screenshots und Testbilder im Projektstamm (nur lokal, nicht veroeffentlichen)
+/s*.png
+/t*.png
+/Gemini_Generated_Image*.jpeg
+*.psd
+
+# Persoenliche Notizen, Messergebnisse und Web-Entwuerfe im Projektstamm
+/*.txt
+!/README_BUILD_APK.txt
+/*.md
+/*.html
+/*.ps1
+!/android_bauen.ps1
+
+# Altes Fremdprojekt, Testsonden und alte Web-Dublette
+/_alt_Versuch1/
+/qa_sonden/
+/app/index.html
+/app/js/
