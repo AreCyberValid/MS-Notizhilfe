@@ -1300,7 +1300,7 @@
 
     var legende = karte('Legende', [
       punktZeile('ok', 'J = genommen'),
-      punktZeile('gelb', 'V = verspaetet'),
+      punktZeile('gelb', 'V = verspätet'),
       punktZeile('rot', '- = ausgelassen oder nicht erfasst'),
       punktZeile('beobachten', '? = noch offen oder Zukunft'),
       zeile('Ein Tipp auf ein Feld öffnet den Tag zum Nachtragen.', 'kleiner-text')

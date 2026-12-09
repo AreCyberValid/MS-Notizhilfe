@@ -1798,7 +1798,7 @@
         return function () { pinZifferAnhaengen(wert); };
       })(ziffer));
     }
-    pinTasteAnlegen(raster, 'Loschen', function () { pinZifferLoeschen(); });
+    pinTasteAnlegen(raster, 'Löschen', function () { pinZifferLoeschen(); });
     pinTasteAnlegen(raster, 'OK', function () { pinPruefen(''); });
     sperre.appendChild(raster);
     bereich.pinRaster = true;
@@ -3159,7 +3159,7 @@
         if (dateiFeld && typeof dateiFeld.click === 'function') {
           try { dateiFeld.click(); } catch (fehlerKlick) { settingsInfoAnzeigen('Bitte die Datei über die Liste auswählen.'); }
         } else {
-          settingsInfoAnzeigen('Dieser Browser kann keine Dateien oeffnen.');
+          settingsInfoAnzeigen('Dieser Browser kann keine Dateien öffnen.');
         }
       });
 
@@ -3420,7 +3420,7 @@
           });
           knopfZeile.appendChild(kopierKnopf);
         }
-        var offnenKnopf = knoten('button', 'knopf primaer', 'Extern oeffnen');
+        var offnenKnopf = knoten('button', 'knopf primaer', 'Extern öffnen');
         if (offnenKnopf) {
           try { offnenKnopf.setAttribute('type', 'button'); } catch (fehlerTyp4) { /* Knopf bleibt */ }
           horchen(offnenKnopf, function () {
@@ -3558,7 +3558,7 @@
         'Kontakt und Rückfragen über die Projektseite; für Unterstützung paypal.me/arehandy.',
         'kleiner-text Unterstützung-text');
       settingsText(karteVorwort,
-        'Wichtiger Hinweis: Dieses Tagebuch ersetzt keine ärztliche Diagnose und keine Behandlung. Bei neuen oder stärkeren Beschwerden bitte eine Praxis oder Klinik ansprechen. Der Bericht ersetzt das Gespräch nicht, er ergaenzt es.',
+        'Wichtiger Hinweis: Dieses Tagebuch ersetzt keine ärztliche Diagnose und keine Behandlung. Bei neuen oder stärkeren Beschwerden bitte eine Praxis oder Klinik ansprechen. Der Bericht ersetzt das Gespräch nicht, er ergänzt es.',
         'kleiner-text Unterstützung-text');
       settingsKnopf(karteVorwort, 'App-Info anzeigen', 'zweit', function () {
         var stand = textVon(e.backupTs);

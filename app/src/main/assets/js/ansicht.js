@@ -1938,7 +1938,7 @@
       var leer = baue('div', 'karte', null);
       leer.appendChild(baue('h3', null, 'Zur Zeit läuft keine Laufzeit-Uhr.'));
       leer.appendChild(baue('p', 'kleiner-text',
-        'Wenn ein Symptom neu beginnt, oeffnen Sie es im Check-in und tippen auf „Hält an“.'));
+        'Wenn ein Symptom neu beginnt, öffnen Sie es im Check-in und tippen auf „Hält an“.'));
       kinder.push(leer);
     }
     var i;
